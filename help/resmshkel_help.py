@@ -17,11 +17,11 @@ def open_page(e, module_name):
 def main_web(e):
     open_page(e, "help.resmshekl")
 
-def main(satiyar: ft.Page):
+def main(resm: ft.Page):
     btnsign = ft.Button()
-    satiyar.title ="برنامه رسم شکل"
-    satiyar.padding = 20
-    satiyar.spacing = 15
+    resm.title ="برنامه رسم شکل"
+    resm.padding = 20
+    resm.spacing = 15
     
     btnsign= ft.Button(
             content="برای اجرا برنامه  کلیک کنید",
@@ -34,7 +34,7 @@ def main(satiyar: ft.Page):
             "این برنامه برای ساخت شکل‌های متنوع با رنگ مختلف می‌باشد"
         )
 
-    satiyar.add(
+    resm.add(
             ft.Column(
                 controls=[
                     ft.Row(

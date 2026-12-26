@@ -1,35 +1,53 @@
-# مساحت و محیط مستطیل با tkinter
-import tkinter as tk
-from tkinter import messagebox
-def Masahat():
-    lengthEntry1=int(lengthEntry.get().strip())
-    widthEntry1=int(widthEntry.get().strip())
-    m=lengthEntry1*widthEntry1
-    # messagebox.showinfo(title='تست خروجی', message=f"طول مستطیل برابر است با {lengthEntry1}و عرض مستطیل برابر است با   {widthEntry1}")
-    messagebox.showinfo(title='تست خروجی', message=f"مساحت مستطیل برابر است با:   {m}")
+import flet as ft
 
-def Mohet():
-    lengthEntry1=int(lengthEntry.get().strip())
-    widthEntry1=int(widthEntry.get().strip())
-    n=(lengthEntry1+widthEntry1)*2
-    # messagebox.showinfo(title='تست خروجی', message=f"طول مستطیل برابر است با {lengthEntry1}و عرض مستطیل برابر است با   {widthEntry1}")
-    messagebox.showinfo(title='تست خروجی', message=f"محیط مستطیل برابر است با:   {n}")
+def main(page: ft.Page):
 
+    txt_radius = ft.TextField(
+        label="طول مستطیل را وارد کنید", hint_text="طول به عدد "
+    )
+    txt_radius1 = ft.TextField(
+            label="عرض مستطیل را وارد کنید",hint_text="عرض به عدد "
+        )
 
-windowRectangle=tk.Tk()
-windowRectangle.title('برنامه مساحت و محیط  مستطیل')
-lengthEntry=tk.Entry(windowRectangle)
-lengthEntry.grid(row=0, column=0, padx=5, pady=5)
-tk.Label(windowRectangle, text='طول مستطیل').grid(row=0, column=1, padx=10, pady=10)
+    result = ft.TextField(label='نتیجه برابر است با :',read_only=True)
 
-widthEntry=tk.Entry(windowRectangle)
-widthEntry.grid(row=1, column=0, padx=10, pady=10)
-tk.Label(windowRectangle, text='عرض مستطیل').grid(row=1, column=1, padx=10, pady=10)
+    def area(e):
+        heathe= float(txt_radius.value)
+        withe= float(txt_radius1.value)
+        area1 = withe*heathe
+        result.value = f"نتیجه برابر است با :{area1}"
+        page.update()
 
-btnMasahat=tk.Button(windowRectangle, text='مساحت', command=Masahat)
-btnMasahat.grid(row=2, column=0, pady=10, padx=10)
+    def perimeter(e):
+        heathe= float(txt_radius.value)
+        withe= float(txt_radius1.value)
+        perimeter1 = 2 * (heathe+withe)
 
-btnMohet=tk.Button(windowRectangle, text='محیط', command=Mohet)
-btnMohet.grid(row=2, column=1, pady=10, padx=10)
+        result.value = f"نتیجه برابر است با : {perimeter1}"
+        page.update()
 
-windowRectangle.mainloop()
+    btnarea = ft.Button(
+        content="مساحت",
+        on_click=area
+    )
+
+    btnperimeter = ft.Button(
+        content="محیط",
+        on_click=perimeter
+    )
+
+    page.add(
+        txt_radius,
+        txt_radius1,
+        result,
+        ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[btnarea, btnperimeter],
+                    alignment=ft.MainAxisAlignment.CENTER
+                )
+            ]
+        )
+    )
+
+ft.run(main)

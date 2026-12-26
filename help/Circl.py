@@ -1,32 +1,53 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
+def main(page: ft.Page):
 
+    txt_radius = ft.TextField(
+        label="شعاع دایره"
+    )
 
-def Masahat():
-    radiousEntry1=int(radiousEntry.get().strip())
-    pi=3.14
-    m=radiousEntry1*pi
-    #messagebox.showinfo(title='تست خروجی', message=f"{radiousEntry1}شعاع دایره برابر است با  ")
-    messagebox.showinfo(title='تست خروجی', message=f"مساحت دایره برابر است با:   {m}")
+    result = ft.Text()
 
-def Mohet():
-    radiousEntry1=int(radiousEntry.get().strip())
-    pi=3.14
-    p=2*radiousEntry1*pi
-    #messagebox.showinfo(title='تست خروجی', message=f"{radiousEntry1}شعاع دایره برابر است با  ")
-    messagebox.showinfo(title='تست خروجی', message=f"محیط دایره برابر است با:   {p}")
+    def area(e):
+        pi = 3.14
+        r = float(txt_radius.value)
 
-windowCircl=tk.Tk()
-windowCircl.title('برنامه مساحت و محیط دایره')
-radiousEntry=tk.Entry(windowCircl)
-radiousEntry.grid(row=0, column=0, padx=5, pady=5)
-tk.Label(windowCircl, text='شعاع دایره').grid(row=0, column=1, padx=10, pady=10)
+        area1 = pi * r ** 2
 
-btnMasahat=tk.Button(windowCircl, text='مساحت', command=Masahat)
-btnMasahat.grid(row=2, column=0, pady=10, padx=10)
+        result.value = f"مساحت دایره: {area1}"
+        page.update()
 
-btnMohet=tk.Button(windowCircl, text='محیط', command=Mohet)
-btnMohet.grid(row=2, column=1, pady=10, padx=10)
+    def perimeter(e):
 
-windowCircl.mainloop()
+        pi = 3.14
+        r = float(txt_radius.value)
+
+        perimeter1 = 2 * pi * r
+
+        result.value = f"محیط دایره: {perimeter1}"
+        page.update()
+
+    btnarea = ft.Button(
+        content="مساحت",
+        on_click=area
+    )
+
+    btnperimeter = ft.Button(
+        content="محیط",
+        on_click=perimeter
+    )
+
+    page.add(
+        txt_radius,
+        result,
+        ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[btnarea, btnperimeter],
+                    alignment=ft.MainAxisAlignment.CENTER
+                )
+            ]
+        )
+    )
+
+ft.run(main)
