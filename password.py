@@ -21,7 +21,6 @@ def pakkardn():
   numEntrytedadadad.delete(0,tk.END)
   adadtasadofi.config(text="")
   
-
 password_tk = tk.Tk()
 password_tk.title("تولید تصادفی")
 
@@ -32,8 +31,6 @@ numEntrytedadadad.grid(row=1, column=1)
 tk.Label(password_tk, text=":رمز تولید شده").grid(row=3, column=4)
 adadtasadofi = tk.Label(password_tk, text="")
 adadtasadofi.grid(row=3, column=1)
-
-
 
 btn = tk.Button(password_tk, text="تولید رمز ", command=tolid_adad)
 btn.grid(row=2, column=1)

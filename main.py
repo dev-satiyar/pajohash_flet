@@ -170,7 +170,14 @@ def main(page: ft.Page):
         color="black",
         width=220
     )
-
+    # دکمه پسورد ساز
+    btnpasswordsaz = ft.Button(
+            content="ساخت پسورد",
+            on_click=passwordsaz,
+            bgcolor="purple",
+            color="black",
+            width=220
+        )
     # =================================================
     # چیدمان دکمه‌ها در صفحه اصلی
     # =================================================
@@ -196,7 +203,8 @@ def main(page: ft.Page):
                 ft.Row(
                     controls=[
                         btnnum,
-                        btnmazreb
+                        btnpasswordsaz
+                        
                     ],
 
                     alignment=ft.MainAxisAlignment.CENTER,
@@ -207,7 +215,8 @@ def main(page: ft.Page):
                 # ردیف سوم
                 ft.Row(
                     controls=[
-                        btnbuilde
+                        btnbuilde,
+                        btnmazreb
                     ],
 
                     alignment=ft.MainAxisAlignment.CENTER
