@@ -7,7 +7,9 @@ def main(page: ft.Page):
     )
 
     result = ft.Text()
-
+    def back_button(e):
+        import main
+        main.show_home(e.page)
     def area(e):
         pi = 3.14
         r = float(txt_radius.value)
@@ -36,14 +38,23 @@ def main(page: ft.Page):
         content="محیط",
         on_click=perimeter
     )
-
+    btn_back = ft.Button(
+        content="برگشت به صفحه اصلی",
+        icon=ft.Icons.HOME,
+        bgcolor="red",
+        color="white",
+        on_click=back_button,
+        style=ft.ButtonStyle(
+            shape=ft.RoundedRectangleBorder(radius=12)
+        )
+    )
     page.add(
         txt_radius,
         result,
         ft.Column(
             controls=[
                 ft.Row(
-                    controls=[btnarea, btnperimeter],
+                    controls=[btnarea, btnperimeter , btn_back],
                     alignment=ft.MainAxisAlignment.CENTER
                 )
             ]

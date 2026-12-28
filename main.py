@@ -68,32 +68,32 @@ def open_page(e, module_name):
 
 # دکمه حجم و ابعاد شکل
 def math3d(e):
-    open_page(e, "help.math")
+    open_page(e, "math")
 
 
 # دکمه رسم شکل
 def resl_shekl(e):
-    open_page(e, "help.resmshkel_help")
+    open_page(e, "resmshkel_help")
 
 
 # دکمه تولید عدد تصادفی
 def number(e):
-    open_page(e, "help.numberrandomhelp")
+    open_page(e, "numberrandomhelp")
 
 
 # دکمه ساخت رمز عبور
 def passwordsaz(e):
-    open_page(e, "help.passwordhelp")
+    open_page(e, "passwordhelp")
 
 
 # دکمه به دست آوردن مضرب
 def mazreb1(e):
-    open_page(e, "help.mazreb")
+    open_page(e, "mazreb")
 
 
 # دکمه محاسبه مصالح ساختمان
 def builde(e):
-    open_page(e, "help.betonhelp")
+    open_page(e, "betonhelp")
 
 
 # =====================================================

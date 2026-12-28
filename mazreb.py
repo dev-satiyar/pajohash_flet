@@ -6,7 +6,9 @@ def main_web(e):
 def main_web1(e):
     import help.mazrab3number
     
-
+def back_button(e):
+    import main
+    main.show_home(e.page)
 
 def main(number: ft.Page):
     btnsign2 = ft.Button()
@@ -26,7 +28,16 @@ def main(number: ft.Page):
                 on_click=main_web1,
                 width=220
             )
-        
+    btn_back = ft.Button(
+        content="برگشت به صفحه اصلی",
+        icon=ft.Icons.HOME,
+        bgcolor="red",
+        color="white",
+        on_click=back_button,
+        style=ft.ButtonStyle(
+            shape=ft.RoundedRectangleBorder(radius=12)
+        )
+    )
     lbl = ft.Text(
             "این برنامه برای بدست اوردن مضرب میباشد"
         )
@@ -35,7 +46,7 @@ def main(number: ft.Page):
             ft.Column(
                 controls=[
                     ft.Row(
-                        controls=[btnsign2 , btnsign3],
+                        controls=[btnsign2 , btnsign3,btn_back],
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     lbl

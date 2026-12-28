@@ -13,7 +13,10 @@ def open_page(e, module_name):
 
     # دریافت صفحه فعلی برنامه
     page = e.page
-
+def back_button(e):
+    
+    import main
+    main.show_home(e.page)
 def main_web(e):
     open_page(e, "help.resmshekl")
 
@@ -29,7 +32,16 @@ def main(resm: ft.Page):
             
             width=220
         )
-    
+    btn_back = ft.Button(
+        content="برگشت به صفحه اصلی",
+        icon=ft.Icons.HOME,
+        bgcolor="red",
+        color="white",
+        on_click=back_button,
+        style=ft.ButtonStyle(
+            shape=ft.RoundedRectangleBorder(radius=12)
+        )
+    )
     lbl = ft.Text(
             "این برنامه برای ساخت شکل‌های متنوع با رنگ مختلف می‌باشد"
         )
@@ -38,7 +50,7 @@ def main(resm: ft.Page):
             ft.Column(
                 controls=[
                     ft.Row(
-                        controls=[btnsign],
+                        controls=[btnsign,btn_back],
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     lbl

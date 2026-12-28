@@ -6,7 +6,10 @@ def circl(e):
 def square(e):
     import square
 def rectangel(e):
-    import shapRectangle    
+    import shapRectangle   
+def back_button(e):
+    import main
+    main.show_home(e.page) 
 def main(number: ft.Page):
     btnsign = ft.Button()
     number.title ="برنامه بدست اوردن محیط و مساحت شکل ها مختلف"
@@ -29,6 +32,16 @@ def main(number: ft.Page):
                     on_click=rectangel,
                     width=220
                 )
+    btn_back = ft.Button(
+            content="برگشت به صفحه اصلی",
+            icon=ft.Icons.HOME,
+            bgcolor="red",
+            color="white",
+            on_click=back_button,
+            style=ft.ButtonStyle(
+                shape=ft.RoundedRectangleBorder(radius=12)
+            )
+        )
     lbl = ft.Text(
             " این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد"
         )
@@ -37,7 +50,7 @@ def main(number: ft.Page):
             ft.Column(
                 controls=[
                     ft.Row(
-                        controls=[btncircl,btnrectangel,btnsquare],
+                        controls=[btncircl,btnrectangel,btnsquare,btn_back],
                         alignment=ft.MainAxisAlignment.CENTER
                     ),
                     lbl
