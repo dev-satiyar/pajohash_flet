@@ -1,18 +1,16 @@
 import flet as ft
+from back import back_to_main
 
 def main_web(e):
     import beton
 
-def back_button(e):
+
     
-    import main
-    main.show_home(e.page)
-    
-def main(number: ft.Page):
+def main(betomhelp: ft.Page):
     btnsign = ft.Button()
-    number.title ="برنامه بدست اوردن مصالح ساختمان"
-    number.padding = 20
-    number.spacing = 15
+    betomhelp.title ="برنامه بدست اوردن مصالح ساختمان"
+    betomhelp.padding = 20
+    betomhelp.spacing = 15
     
     btnsign= ft.Button(
             content="برای اجرا برنامه  کلیک کنید",
@@ -24,7 +22,7 @@ def main(number: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(betomhelp),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )
@@ -33,7 +31,7 @@ def main(number: ft.Page):
             "این برنامه برای بدست اوردن تقریبی مصالح ساختمان میباشد"
         )
 
-    number.add(
+    betomhelp.add(
             ft.Column(
                 controls=[
                     ft.Row(

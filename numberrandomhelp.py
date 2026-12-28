@@ -1,5 +1,5 @@
 import flet as ft
-
+from back import back_to_main
 def main_web(e):
     import numberrandom
 def back_button(e):
@@ -21,7 +21,7 @@ def main(number: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(number),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )

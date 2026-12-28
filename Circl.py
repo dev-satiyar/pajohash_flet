@@ -1,4 +1,5 @@
 import flet as ft
+from back import back_to_main
 
 def main(page: ft.Page):
 
@@ -43,7 +44,7 @@ def main(page: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(page),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )

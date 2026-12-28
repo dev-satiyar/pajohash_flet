@@ -1,4 +1,5 @@
 import flet as ft
+from back import back_to_main
 
 def main(page: ft.Page):
 
@@ -10,10 +11,7 @@ def main(page: ft.Page):
         )
 
     result = ft.TextField(label='نتیجه برابر است با :',read_only=True)
-    def back_button(e):
     
-        import main
-        main.show_home(e.page)
     def area(e):
         heathe= float(txt_radius.value)
         withe= float(txt_radius1.value)
@@ -43,7 +41,7 @@ def main(page: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(page),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )

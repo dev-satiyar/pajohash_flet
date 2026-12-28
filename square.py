@@ -1,5 +1,5 @@
 import flet as ft
-
+from back import back_to_main
     
 def main(page: ft.Page):
 
@@ -22,8 +22,7 @@ def main(page: ft.Page):
 
         result.value = f"نتیجه برابر است با : {perimeter1}"
         page.update()
-    def back_button(e):
-      import main  
+
     btnarea = ft.Button(
         content="مساحت",
         on_click=area
@@ -38,7 +37,7 @@ def main(page: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(page),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )

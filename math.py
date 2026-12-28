@@ -1,6 +1,6 @@
 # " این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد"
 import flet as ft
-
+from back import back_to_main
 def circl(e):
     import Circl
 def square(e):
@@ -10,11 +10,11 @@ def rectangel(e):
 def back_button(e):
     import main
     main.show_home(e.page) 
-def main(number: ft.Page):
+def main(math: ft.Page):
     btnsign = ft.Button()
-    number.title ="برنامه بدست اوردن محیط و مساحت شکل ها مختلف"
-    number.padding = 20
-    number.spacing = 15
+    math.title ="برنامه بدست اوردن محیط و مساحت شکل ها مختلف"
+    math.padding = 20
+    math.spacing = 15
     
     btncircl= ft.Button(
             content="دایره",
@@ -37,7 +37,7 @@ def main(number: ft.Page):
             icon=ft.Icons.HOME,
             bgcolor="red",
             color="white",
-            on_click=back_button,
+            on_click=lambda  e: back_to_main(math),
             style=ft.ButtonStyle(
                 shape=ft.RoundedRectangleBorder(radius=12)
             )
@@ -46,7 +46,7 @@ def main(number: ft.Page):
             " این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد"
         )
 
-    number.add(
+    math.add(
             ft.Column(
                 controls=[
                     ft.Row(

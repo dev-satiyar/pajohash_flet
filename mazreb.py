@@ -1,21 +1,21 @@
 import flet as ft
-
+from back import back_to_main
 def main_web(e):
-    import help.mazrab2number
+    import mazrab2number
     
 def main_web1(e):
-    import help.mazrab3number
+    import mazrab3number
     
 def back_button(e):
     import main
     main.show_home(e.page)
 
-def main(number: ft.Page):
+def main(mazreb: ft.Page):
     btnsign2 = ft.Button()
     btnsign3 = ft.Button()
-    number.title ="برنامه عدد تصادفی"
-    number.padding = 20
-    number.spacing = 15
+    mazreb.title ="برنامه عدد تصادفی"
+    mazreb.padding = 20
+    mazreb.spacing = 15
     
     btnsign2= ft.Button(
             content="مضرب دو رقمی ",
@@ -33,7 +33,7 @@ def main(number: ft.Page):
         icon=ft.Icons.HOME,
         bgcolor="red",
         color="white",
-        on_click=back_button,
+        on_click=lambda  e: back_to_main(mazreb),
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=12)
         )
@@ -42,7 +42,7 @@ def main(number: ft.Page):
             "این برنامه برای بدست اوردن مضرب میباشد"
         )
 
-    number.add(
+    mazreb.add(
             ft.Column(
                 controls=[
                     ft.Row(
