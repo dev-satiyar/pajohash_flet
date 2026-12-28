@@ -1,31 +1,50 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
+def main(page: ft.Page):
 
+    txt_radius = ft.TextField(
+        label=" ضلع را وارد نمایید", hint_text="ضلع به عدد"
+    )
 
-def Masahat():
-    Ege=int(EagEntry.get().strip())
-    m=Ege*Ege
-    # messagebox.showinfo(title='تست خروجی', message=f"طول مستطیل برابر است با {lengthEntry1}و عرض مستطیل برابر است با   {widthEntry1}")
-    messagebox.showinfo(title='تست خروجی', message=f"مساحت مربع برابر است با:   {m}")
+    result = ft.TextField(label='نتیجه برابر است با :',read_only=True)
 
-def Mohet():
-    Ege=int(EagEntry.get().strip())
-    n=(Ege+Ege)*2
-    # messagebox.showinfo(title='تست خروجی', message=f"طول مستطیل برابر است با {lengthEntry1}و عرض مستطیل برابر است با   {widthEntry1}")
-    messagebox.showinfo(title='تست خروجی', message=f"محیط مربع برابر است با:   {n}")
+    def area(e):
+        heathe= float(txt_radius.value)
+        area1=heathe*heathe
+        result.value = f"نتیجه برابر است با :{area1}"
+        page.update()
 
+    def perimeter(e):
+        heathe= float(txt_radius.value)
+        
+        perimeter1 = 4 * heathe
 
-windowsquare=tk.Tk()
-windowsquare.title('برنامه مساحت و محیط  مربع')
-EagEntry=tk.Entry(windowsquare)
-EagEntry.grid(row=0, column=0, padx=5, pady=5)
-tk.Label(windowsquare, text='ظلع مربع').grid(row=0, column=1, padx=10, pady=10)
+        result.value = f"نتیجه برابر است با : {perimeter1}"
+        page.update()
 
-btnMasahat=tk.Button(windowsquare, text='مساحت', command=Masahat)
-btnMasahat.grid(row=2, column=0, pady=10, padx=10)
+    btnarea = ft.Button(
+        content="مساحت",
+        on_click=area
+    )
+    
+    btnperimeter=ft.Button(
+        content="محیط",
+        on_click=perimeter
+    )
+    
+   
 
-btnMohet=tk.Button(windowsquare, text='محیط', command=Mohet)
-btnMohet.grid(row=2, column=1, pady=10, padx=10)
+    page.add(
+        txt_radius,
+        result,
+        ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[btnarea, btnperimeter],
+                    alignment=ft.MainAxisAlignment.CENTER
+                )
+            ]
+        )
+    )
 
-windowsquare.mainloop()
+ft.run(main)
