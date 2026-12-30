@@ -12,7 +12,7 @@ def back_button(e):
     main.show_home(e.page) 
 def main(math: ft.Page):
     btnsign = ft.Button()
-    math.title ="برنامه بدست اوردن محیط و مساحت شکل ها مختلف"
+    math.title ="حجم و ابعاد شکل"
     math.padding = 20
     math.spacing = 15
     
